@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Color</title>
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #box{
+            width: 300px;
+            height: 300px;
+            border: 2px solid #080808;
+            background-color: rgb(20, 90, 120);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        h1{
+            width: 90%;
+            margin-top: 10px;
+            border: 2px dashed black;
+            display: inline;
+            padding: auto;
+            text-align: center;
+        }
+        button{
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            background-color: rgb(155, 44, 44);
+            border: none;
+            cursor: pointer;
+        }
+
+        button:active{
+            background-color: rgb(48, 209, 196);
+            scale: .95;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box">
+        <h1></h1>
+    </div>
+    <button>Change!!</button>
+    
+</body>
+<script>
+    let h1 = document.querySelector("h1")
+    let box = document.querySelector("#box");
+    let btn = document.querySelector("button");
+
+    btn.addEventListener("click",function(){
+       let a =  Math.floor(Math.random()*256);    
+       let b =  Math.floor(Math.random()*256);   
+       let c =  Math.floor(Math.random()*256); 
+       box.style.backgroundColor = `rgb(${a},${b},${c})`;
+       h1.textContent = `RGB(${a},${b},${c})`;
+       document.body.style.backgroundColor = `rgb(${a},${b},${c})`;
+})
+</script>
+</html>

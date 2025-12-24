@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight</title>
+<style>
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+    }
+    html,
+    body {
+            height: 100%;
+            width: 100%;
+            background: url(photo.jpg);
+    }
+
+    :root {
+        --x : 100px;
+        --y : 100px;
+
+    }
+      .div{
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(100px at var(--x) var(--y), #ffffff00,#000000);
+        }
+</style>
+
+</head>
+<body>
+    <div class="div">
+        
+    </div>
+</body>
+<script>
+    addEventListener("mousemove",(e)=>{
+        document.body.style.setProperty("--x" , e.clientX + 'px');
+        document.body.style.setProperty("--y" , e.clientY + 'px');
+    })
+</script>
+</html>

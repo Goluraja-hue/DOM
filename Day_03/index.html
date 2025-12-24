@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Guessing Game</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+      }
+      main{
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .box{
+        background-color: #15aaa8;
+        padding: 30px;
+        border-radius: 10px;
+      }
+
+      h1,p{
+        font-size: 1.3rem;
+        line-height: 30px;
+      }
+      button{
+        padding: 10px 20px;
+        font-size: 1.3rem;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        font-weight: 700;
+        background-color: #8b6565;
+      }
+      button:active{
+        scale: .90;
+        background-color: #15aaa8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="box">
+        <h1 id="head1"></h1>
+        <h1 id="head2"></h1>
+        <h1 id="head3"></h1>
+        
+        <p></p>
+      </div>
+      <button>Change!!</button>
+    </main>
+  </body>
+  <script>
+    let h1 = document.querySelector("#head1");
+    let h2 = document.querySelector("#head2");
+    let h3 = document.querySelector("#head3");
+    let p = document.querySelector("p");
+    let main = document.body
+    let btn = document.querySelector("button");
+    const teams = [
+    {
+        team_name: "MI",
+        team_fullname: "Mumbai Indians",
+        primary_color: "#004BA0",
+        secondary_color: "#D1AB3E",
+        trophy: 5,
+        captain_name: "Hardik Pandya"
+    },
+    {
+        team_name: "CSK",
+        team_fullname: "Chennai Super Kings",
+        primary_color: "#F9CD05",
+        secondary_color: "#005DA0",
+        trophy: 5,
+        captain_name: "Ruturaj Gaikwad"
+    },
+    {
+        team_name: "RCB",
+        team_fullname: "Royal Challengers Bangalore",
+        primary_color: "#EC1C24",
+        secondary_color: "#000000",
+        trophy: 0,
+        captain_name: "Faf du Plessis"
+    },
+    {
+        team_name: "KKR",
+        team_fullname: "Kolkata Knight Riders",
+        primary_color: "#3A225D",
+        secondary_color: "#B3A123",
+        trophy: 2,
+        captain_name: "Shreyas Iyer"
+    },
+    {
+        team_name: "SRH",
+        team_fullname: "Sunrisers Hyderabad",
+        primary_color: "#F76E15",
+        secondary_color: "#000000",
+        trophy: 1,
+        captain_name: "Pat Cummins"
+    },
+    {
+        team_name: "RR",
+        team_fullname: "Rajasthan Royals",
+        primary_color: "#EA1A85",
+        secondary_color: "#254AA5",
+        trophy: 1,
+        captain_name: "Sanju Samson"
+    },
+    {
+        team_name: "DC",
+        team_fullname: "Delhi Capitals",
+        primary_color: "#00008B",
+        secondary_color: "#DC143C",
+        trophy: 0,
+        captain_name: "Rishabh Pant"
+    },
+    {
+        team_name: "PBKS",
+        team_fullname: "Punjab Kings",
+        primary_color: "#DD1F2D",
+        secondary_color: "#C0C0C0",
+        trophy: 0,
+        captain_name: "Shikhar Dhawan"
+    },
+    {
+        team_name: "GT",
+        team_fullname: "Gujarat Titans",
+        primary_color: "#1B2133",
+        secondary_color: "#B3A123",
+        trophy: 1,
+        captain_name: "Shubman Gill"
+    },
+    {
+        team_name: "LSG",
+        team_fullname: "Lucknow Super Giants",
+        primary_color: "#00FFFF",
+        secondary_color: "#00008B",
+        trophy: 0,
+        captain_name: "KL Rahul"
+    },
+    {
+        team_name: "IND",
+        team_fullname: "India National Cricket Team",
+        primary_color: "#0000FF",
+        secondary_color: "#FFA500",
+        trophy: 3, // World Cups (1983, 2011 ODI, 2007 T20)
+        captain_name: "Rohit Sharma"
+    },
+    {
+        team_name: "AUS",
+        team_fullname: "Australia National Cricket Team",
+        primary_color: "#FFD700",
+        secondary_color: "#008000",
+        trophy: 6,
+        captain_name: "Pat Cummins"
+    },
+    {
+        team_name: "ENG",
+        team_fullname: "England Cricket Team",
+        primary_color: "#000080",
+        secondary_color: "#FF0000",
+        trophy: 2,
+        captain_name: "Jos Buttler"
+    },
+    {
+        team_name: "NZ",
+        team_fullname: "New Zealand Black Caps",
+        primary_color: "#000000",
+        secondary_color: "#FFFFFF",
+        trophy: 1, // WTC
+        captain_name: "Kane Williamson"
+    },
+    {
+        team_name: "SA",
+        team_fullname: "South Africa Proteas",
+        primary_color: "#006400",
+        secondary_color: "#FFD700",
+        trophy: 1, // Champions Trophy
+        captain_name: "Temba Bavuma"
+    },
+    {
+        team_name: "PAK",
+        team_fullname: "Pakistan Cricket Team",
+        primary_color: "#006400",
+        secondary_color: "#FFFFFF",
+        trophy: 3,
+        captain_name: "Babar Azam"
+    },
+    {
+        team_name: "SL",
+        team_fullname: "Sri Lanka Cricket",
+        primary_color: "#00008B",
+        secondary_color: "#FFD700",
+        trophy: 2,
+        captain_name: "Kusal Mendis"
+    },
+    {
+        team_name: "WI",
+        team_fullname: "West Indies Cricket Team",
+        primary_color: "#800000",
+        secondary_color: "#FFD700",
+        trophy: 4,
+        captain_name: "Rovman Powell"
+    },
+    {
+        team_name: "BAN",
+        team_fullname: "Bangladesh Tigers",
+        primary_color: "#006400",
+        secondary_color: "#FF0000",
+        trophy: 0,
+        captain_name: "Najmul Hossain Shanto"
+    },
+    {
+        team_name: "AFG",
+        team_fullname: "Afghanistan Cricket Team",
+        primary_color: "#0000FF",
+        secondary_color: "#FF0000",
+        trophy: 0,
+        captain_name: "Hashmatullah Shahidi"
+    },
+    {
+        team_name: "MANU",
+        team_fullname: "Manchester United",
+        primary_color: "#DA291C",
+        secondary_color: "#FFFFFF",
+        trophy: 20, // Premier League titles
+        captain_name: "Bruno Fernandes"
+    },
+    {
+        team_name: "LIV",
+        team_fullname: "Liverpool FC",
+        primary_color: "#C8102E",
+        secondary_color: "#00B2A9",
+        trophy: 19,
+        captain_name: "Virgil van Dijk"
+    },
+    {
+        team_name: "ARS",
+        team_fullname: "Arsenal FC",
+        primary_color: "#EF0107",
+        secondary_color: "#FFFFFF",
+        trophy: 13,
+        captain_name: "Martin Ødegaard"
+    },
+    {
+        team_name: "CHE",
+        team_fullname: "Chelsea FC",
+        primary_color: "#034694",
+        secondary_color: "#FFFFFF",
+        trophy: 6,
+        captain_name: "Reece James"
+    },
+    {
+        team_name: "MCI",
+        team_fullname: "Manchester City",
+        primary_color: "#6CABDD",
+        secondary_color: "#FFFFFF",
+        trophy: 9,
+        captain_name: "Kyle Walker"
+    },
+    {
+        team_name: "RMA",
+        team_fullname: "Real Madrid",
+        primary_color: "#FFFFFF",
+        secondary_color: "#FEBE10",
+        trophy: 14, // UCL
+        captain_name: "Nacho Fernandez"
+    },
+    {
+        team_name: "FCB",
+        team_fullname: "FC Barcelona",
+        primary_color: "#A50044",
+        secondary_color: "#004D98",
+        trophy: 5, // UCL
+        captain_name: "Marc-André ter Stegen"
+    },
+    {
+        team_name: "JUV",
+        team_fullname: "Juventus FC",
+        primary_color: "#FFFFFF",
+        secondary_color: "#000000",
+        trophy: 36, // Serie A
+        captain_name: "Danilo"
+    },
+    {
+        team_name: "ACM",
+        team_fullname: "AC Milan",
+        primary_color: "#FB090B",
+        secondary_color: "#000000",
+        trophy: 7, // UCL
+        captain_name: "Davide Calabria"
+    },
+    {
+        team_name: "INT",
+        team_fullname: "Inter Milan",
+        primary_color: "#010E80",
+        secondary_color: "#000000",
+        trophy: 3, // UCL
+        captain_name: "Lautaro Martínez"
+    },
+    {
+        team_name: "BAY",
+        team_fullname: "Bayern Munich",
+        primary_color: "#DC052D",
+        secondary_color: "#FFFFFF",
+        trophy: 6, // UCL
+        captain_name: "Manuel Neuer"
+    },
+    {
+        team_name: "DOR",
+        team_fullname: "Borussia Dortmund",
+        primary_color: "#FDE100",
+        secondary_color: "#000000",
+        trophy: 1, // UCL
+        captain_name: "Emre Can"
+    },
+    {
+        team_name: "PSG",
+        team_fullname: "Paris Saint-Germain",
+        primary_color: "#004170",
+        secondary_color: "#DA291C",
+        trophy: 11, // Ligue 1
+        captain_name: "Marquinhos"
+    },
+    {
+        team_name: "BRA",
+        team_fullname: "Brazil National Football Team",
+        primary_color: "#FFDF00",
+        secondary_color: "#009C3B",
+        trophy: 5, // World Cup
+        captain_name: "Casemiro"
+    },
+    {
+        team_name: "ARG",
+        team_fullname: "Argentina National Football Team",
+        primary_color: "#75AADB",
+        secondary_color: "#FFFFFF",
+        trophy: 3, // World Cup
+        captain_name: "Lionel Messi"
+    },
+    {
+        team_name: "FRA",
+        team_fullname: "France National Football Team",
+        primary_color: "#002395",
+        secondary_color: "#FFFFFF",
+        trophy: 2, // World Cup
+        captain_name: "Kylian Mbappé"
+    },
+    {
+        team_name: "GER",
+        team_fullname: "Germany National Football Team",
+        primary_color: "#FFFFFF",
+        secondary_color: "#000000",
+        trophy: 4, // World Cup
+        captain_name: "İlkay Gündoğan"
+    },
+    {
+        team_name: "ESP",
+        team_fullname: "Spain National Football Team",
+        primary_color: "#AA151B",
+        secondary_color: "#F1BF00",
+        trophy: 1, 
+        captain_name: "Álvaro Morata"
+    },
+    {
+        team_name: "LAL",
+        team_fullname: "Los Angeles Lakers",
+        primary_color: "#552583",
+        secondary_color: "#FDB927",
+        trophy: 17,
+        captain_name: "LeBron James"
+    },
+    {
+        team_name: "GSW",
+        team_fullname: "Golden State Warriors",
+        primary_color: "#1D428A",
+        secondary_color: "#FFC72C",
+        trophy: 7,
+        captain_name: "Stephen Curry"
+    },
+    {
+        team_name: "BOS",
+        team_fullname: "Boston Celtics",
+        primary_color: "#007A33",
+        secondary_color: "#FFFFFF",
+        trophy: 17,
+        captain_name: "Jayson Tatum"
+    },
+    {
+        team_name: "CHI",
+        team_fullname: "Chicago Bulls",
+        primary_color: "#CE1141",
+        secondary_color: "#000000",
+        trophy: 6,
+        captain_name: "DeMar DeRozan"
+    },
+    {
+        team_name: "MIA",
+        team_fullname: "Miami Heat",
+        primary_color: "#98002E",
+        secondary_color: "#000000",
+        trophy: 3,
+        captain_name: "Jimmy Butler"
+    },
+    {
+        team_name: "NYK",
+        team_fullname: "New York Knicks",
+        primary_color: "#006BB6",
+        secondary_color: "#F58426",
+        trophy: 2,
+        captain_name: "Jalen Brunson"
+    },
+    {
+        team_name: "DAL",
+        team_fullname: "Dallas Mavericks",
+        primary_color: "#00538C",
+        secondary_color: "#B8C4CA",
+        trophy: 1,
+        captain_name: "Luka Dončić"
+    },
+    {
+        team_name: "PHI",
+        team_fullname: "Philadelphia 76ers",
+        primary_color: "#006BB6",
+        secondary_color: "#ED174C",
+        trophy: 3,
+        captain_name: "Joel Embiid"
+    },
+    {
+        team_name: "TOR",
+        team_fullname: "Toronto Raptors",
+        primary_color: "#CE1141",
+        secondary_color: "#000000",
+        trophy: 1,
+        captain_name: "Scottie Barnes"
+    },
+    {
+        team_name: "SAS",
+        team_fullname: "San Antonio Spurs",
+        primary_color: "#C4CED4",
+        secondary_color: "#000000",
+        trophy: 5,
+        captain_name: "Victor Wembanyama" 
+    },
+    {
+        team_name: "PAT",
+        team_fullname: "Patna Pirates",
+        primary_color: "#008000",
+        secondary_color: "#FFFF00",
+        trophy: 3,
+        captain_name: "Sachin Tanwar"
+    },
+    {
+        team_name: "JAI",
+        team_fullname: "Jaipur Pink Panthers",
+        primary_color: "#FFC0CB",
+        secondary_color: "#0000FF",
+        trophy: 2,
+        captain_name: "Sunil Kumar"
+    },
+    {
+        team_name: "MUM",
+        team_fullname: "U Mumba",
+        primary_color: "#FF4500",
+        secondary_color: "#000000",
+        trophy: 1,
+        captain_name: "Surinder Singh"
+    },
+    {
+        team_name: "BLR",
+        team_fullname: "Bengaluru Bulls",
+        primary_color: "#8B0000",
+        secondary_color: "#000000",
+        trophy: 1,
+        captain_name: "Saurabh Nandal"
+    },
+    {
+        team_name: "DEL",
+        team_fullname: "Dabang Delhi KC",
+        primary_color: "#00008B",
+        secondary_color: "#FF0000",
+        trophy: 1,
+        captain_name: "Naveen Kumar"
+    },
+    {
+        team_name: "BEN",
+        team_fullname: "Bengal Warriors",
+        primary_color: "#4169E1",
+        secondary_color: "#FFA500",
+        trophy: 1,
+        captain_name: "Maninder Singh"
+    },
+    {
+        team_name: "PUN",
+        team_fullname: "Puneri Paltan",
+        primary_color: "#FFA500",
+        secondary_color: "#800080",
+        trophy: 1,
+        captain_name: "Aslam Inamdar"
+    },
+    {
+        team_name: "HAR",
+        team_fullname: "Haryana Steelers",
+        primary_color: "#0000FF",
+        secondary_color: "#FFFFFF",
+        trophy: 0,
+        captain_name: "Jaideep Dahiya"
+    },
+    {
+        team_name: "TEL",
+        team_fullname: "Telugu Titans",
+        primary_color: "#FFFF00",
+        secondary_color: "#000000",
+        trophy: 0,
+        captain_name: "Pawan Sehrawat"
+    },
+    {
+        team_name: "UP",
+        team_fullname: "UP Yoddhas",
+        primary_color: "#FF0000",
+        secondary_color: "#0000FF",
+        trophy: 0,
+        captain_name: "Pardeep Narwal"
+    },
+    {
+        team_name: "GUJ",
+        team_fullname: "Gujarat Giants",
+        primary_color: "#FF4500",
+        secondary_color: "#FFFF00",
+        trophy: 0,
+        captain_name: "Fazel Atrachali"
+    },
+    {
+        team_name: "TAM",
+        team_fullname: "Tamil Thalaivas",
+        primary_color: "#FFFF00",
+        secondary_color: "#00008B",
+        trophy: 0,
+        captain_name: "Sagar Rathee"
+    },
+    {
+        team_name: "NE",
+        team_fullname: "New England Patriots",
+        primary_color: "#002244",
+        secondary_color: "#C60C30",
+        trophy: 6,
+        captain_name: "David Andrews"
+    },
+    {
+        team_name: "KC",
+        team_fullname: "Kansas City Chiefs",
+        primary_color: "#E31837",
+        secondary_color: "#FFB81C",
+        trophy: 4, 
+        captain_name: "Patrick Mahomes"
+    },
+    {
+        team_name: "DALC",
+        team_fullname: "Dallas Cowboys",
+        primary_color: "#003594",
+        secondary_color: "#869397",
+        trophy: 5,
+        captain_name: "Dak Prescott"
+    },
+    {
+        team_name: "GBP",
+        team_fullname: "Green Bay Packers",
+        primary_color: "#203731",
+        secondary_color: "#FFB612",
+        trophy: 4,
+        captain_name: "Jordan Love"
+    },
+    {
+        team_name: "PIT",
+        team_fullname: "Pittsburgh Steelers",
+        primary_color: "#101820",
+        secondary_color: "#FFB612",
+        trophy: 6,
+        captain_name: "Cameron Heyward"
+    },
+    {
+        team_name: "NYY",
+        team_fullname: "New York Yankees",
+        primary_color: "#003087",
+        secondary_color: "#E4002B",
+        trophy: 27, 
+        captain_name: "Aaron Judge"
+    },
+    {
+        team_name: "BOSX",
+        team_fullname: "Boston Red Sox",
+        primary_color: "#BD3039",
+        secondary_color: "#0C2340",
+        trophy: 9,
+        captain_name: "Rafael Devers"
+    },
+    {
+        team_name: "LAD",
+        team_fullname: "Los Angeles Dodgers",
+        primary_color: "#005A9C",
+        secondary_color: "#FFFFFF",
+        trophy: 7,
+        captain_name: "Mookie Betts"
+    },
+    {
+        team_name: "SFG",
+        team_fullname: "San Francisco Giants",
+        primary_color: "#FD5A1E",
+        secondary_color: "#27251F",
+        trophy: 8,
+        captain_name: "Logan Webb"
+    },
+    {
+        team_name: "STL",
+        team_fullname: "St. Louis Cardinals",
+        primary_color: "#C41E3A",
+        secondary_color: "#0C2340",
+        trophy: 11,
+        captain_name: "Paul Goldschmidt"
+    },
+    {
+        team_name: "MER",
+        team_fullname: "Mercedes-AMG Petronas F1 Team",
+        primary_color: "#00D2BE",
+        secondary_color: "#000000",
+        trophy: 8, 
+        captain_name: "Lewis Hamilton"
+    },
+    {
+        team_name: "RBR",
+        team_fullname: "Red Bull Racing",
+        primary_color: "#0600EF",
+        secondary_color: "#FFCC00",
+        trophy: 6,
+        captain_name: "Max Verstappen"
+    },
+    {
+        team_name: "FER",
+        team_fullname: "Scuderia Ferrari",
+        primary_color: "#FF2800",
+        secondary_color: "#FFFF00",
+        trophy: 16,
+        captain_name: "Charles Leclerc"
+    },
+    {
+        team_name: "MCL",
+        team_fullname: "McLaren F1 Team",
+        primary_color: "#FF8000",
+        secondary_color: "#000000",
+        trophy: 8,
+        captain_name: "Lando Norris"
+    },
+    {
+        team_name: "AST",
+        team_fullname: "Aston Martin F1 Team",
+        primary_color: "#006F62",
+        secondary_color: "#CEDC00",
+        trophy: 0,
+        captain_name: "Fernando Alonso"
+    },
+    {
+        team_name: "T76",
+        team_fullname: "Thunder Strikers",
+        primary_color: "#8A2BE2",
+        secondary_color: "#FFD700",
+        trophy: 2,
+        captain_name: "John Doe"
+    },
+    {
+        team_name: "T77",
+        team_fullname: "Lightning Bolts",
+        primary_color: "#FFFF00",
+        secondary_color: "#000000",
+        trophy: 1,
+        captain_name: "Jane Smith"
+    },
+    {
+        team_name: "T78",
+        team_fullname: "Ocean Waves",
+        primary_color: "#00BFFF",
+        secondary_color: "#FFFFFF",
+        trophy: 3,
+        captain_name: "Mike Ross"
+    },
+    {
+        team_name: "T79",
+        team_fullname: "Mountain Climbers",
+        primary_color: "#8B4513",
+        secondary_color: "#228B22",
+        trophy: 0,
+        captain_name: "Sarah Connor"
+    },
+    {
+        team_name: "T80",
+        team_fullname: "Desert Scorpions",
+        primary_color: "#D2691E",
+        secondary_color: "#000000",
+        trophy: 4,
+        captain_name: "Rick O'Connell"
+    },
+    {
+        team_name: "T81",
+        team_fullname: "Arctic Wolves",
+        primary_color: "#E0FFFF",
+        secondary_color: "#708090",
+        trophy: 2,
+        captain_name: "Jon Snow"
+    },
+    {
+        team_name: "T82",
+        team_fullname: "Forest Rangers",
+        primary_color: "#228B22",
+        secondary_color: "#8B4513",
+        trophy: 1,
+        captain_name: "Aragorn"
+    },
+    {
+        team_name: "T83",
+        team_fullname: "Volcano Eruptors",
+        primary_color: "#FF4500",
+        secondary_color: "#000000",
+        trophy: 0,
+        captain_name: "Daenerys"
+    },
+    {
+        team_name: "T84",
+        team_fullname: "Space Voyagers",
+        primary_color: "#191970",
+        secondary_color: "#C0C0C0",
+        trophy: 5,
+        captain_name: "James Kirk"
+    },
+    {
+        team_name: "T85",
+        team_fullname: "Cyber Ninjas",
+        primary_color: "#00FF00",
+        secondary_color: "#000000",
+        trophy: 3,
+        captain_name: "Neo"
+    },
+    {
+        team_name: "T86",
+        team_fullname: "Royal Kings",
+        primary_color: "#4169E1",
+        secondary_color: "#FFD700",
+        trophy: 2,
+        captain_name: "Arthur Pendragon"
+    },
+    {
+        team_name: "T87",
+        team_fullname: "Shadow Assassins",
+        primary_color: "#000000",
+        secondary_color: "#808080",
+        trophy: 4,
+        captain_name: "Ezio Auditore"
+    },
+    {
+        team_name: "T88",
+        team_fullname: "Solar Flares",
+        primary_color: "#FFA500",
+        secondary_color: "#FFFF00",
+        trophy: 1,
+        captain_name: "Apollo"
+    },
+    {
+        team_name: "T89",
+        team_fullname: "Lunar tides",
+        primary_color: "#E6E6FA",
+        secondary_color: "#000080",
+        trophy: 0,
+        captain_name: "Artemis"
+    },
+    {
+        team_name: "T90",
+        team_fullname: "Steel Titans",
+        primary_color: "#778899",
+        secondary_color: "#B0C4DE",
+        trophy: 2,
+        captain_name: "Tony Stark"
+    },
+    {
+        team_name: "T91",
+        team_fullname: "Green Guardians",
+        primary_color: "#32CD32",
+        secondary_color: "#FFFFE0",
+        trophy: 3,
+        captain_name: "Bruce Banner"
+    },
+    {
+        team_name: "T92",
+        team_fullname: "Red Rockets",
+        primary_color: "#DC143C",
+        secondary_color: "#FFFAFA",
+        trophy: 1,
+        captain_name: "Barry Allen"
+    },
+    {
+        team_name: "T93",
+        team_fullname: "Blue Barracudas",
+        primary_color: "#0000CD",
+        secondary_color: "#00FFFF",
+        trophy: 0,
+        captain_name: "Aquaman"
+    },
+    {
+        team_name: "T94",
+        team_fullname: "Golden Eagles",
+        primary_color: "#DAA520",
+        secondary_color: "#000000",
+        trophy: 2,
+        captain_name: "Hawkman"
+    },
+    {
+        team_name: "T95",
+        team_fullname: "Silver Surfers",
+        primary_color: "#C0C0C0",
+        secondary_color: "#FFFFFF",
+        trophy: 4,
+        captain_name: "Norrin Radd"
+    },
+    {
+        team_name: "T96",
+        team_fullname: "Purple Phantoms",
+        primary_color: "#800080",
+        secondary_color: "#000000",
+        trophy: 1,
+        captain_name: "Phantom"
+    },
+    {
+        team_name: "T97",
+        team_fullname: "Orange Outlaws",
+        primary_color: "#FF8C00",
+        secondary_color: "#000000",
+        trophy: 0,
+        captain_name: "Robin Hood"
+    },
+    {
+        team_name: "T98",
+        team_fullname: "Teal Tornadoes",
+        primary_color: "#008080",
+        secondary_color: "#FFFFFF",
+        trophy: 2,
+        captain_name: "Aang"
+    },
+    {
+        team_name: "T99",
+        team_fullname: "Pink Panthers",
+        primary_color: "#FF69B4",
+        secondary_color: "#000000",
+        trophy: 3,
+        captain_name: "Inspector Clouseau"
+    },
+    {
+        team_name: "T100",
+        team_fullname: "Brown Bears",
+        primary_color: "#8B4513",
+        secondary_color: "#DEB887",
+        trophy: 1,
+        captain_name: "Bear Grylls"
+    }
+];
+    
+    let box = document.querySelector(".box");
+    
+    btn.addEventListener("click",function(){
+        let a = Math.floor(Math.random() * teams.length);
+        let b = teams[a];
+        h1.textContent = `Team Name : ${b.team_name}`;
+        h2.textContent = `Team FullName : ${b.team_fullname}`;
+        box.style.backgroundColor = `${b.primary_color}`;
+        main.style.backgroundColor = `${b.secondary_color}`;
+        p.textContent = `Trophy : ${b.trophy}`;
+        h3.textContent = `Captain Name : ${b.captain_name}`;
+    });
+    
+  </script>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+                background-color: #000;
+        }
+        main{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;overflow: none;
+        }
+        .card{
+            width: 300px;
+            background-color: #fff;
+            padding: 20px;
+        }
+        div{
+            position: relative;
+            overflow: hidden;
+        }
+         img{
+            width: 100%;
+            height: 300px;
+
+        }
+        div i{
+            position: absolute;
+            color: transparent;
+            font-size: 4rem;
+            top: 65%;
+            left: 50%;
+            background: linear-gradient(to right bottom, #c71d9f,#b406f8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-size: cover;
+            opacity: 0;
+            
+            transform: translate(-50%,-50%) scale(0) rotate(50deg);
+            transition: all cubic-bezier(.63,-0.16,.72,1.17) .6s;
+        }
+        h1{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="card">
+            <div>
+                <img src="photo.jpg" alt="">
+                <i class="ri-heart-fill"></i>
+            </div>
+            <h1>Golu Kumar</h1>
+        </div>
+    </main>
+</body>
+<script>
+    let img = document.querySelector("img");
+    let love = document.querySelector("i");
+
+    img.addEventListener("dblclick",function(){
+        love.style.opacity = 1;
+        love.style.transform=" translate(-50%,-50%) scale(1) rotate(-55deg)";
+        setTimeout(() => {
+            love.style.transform=" translate(-50%,-400%) scale(1) rotate(-20deg)";
+        }, 700);
+        setTimeout(() => {
+            love.style.opacity = 0;
+            
+        }, 1000);
+        setTimeout(() => {
+            
+            love.style.transform = 'translate(-50%,-50%) scale(0) rotate(50deg)';
+        }, 1200);
+    })
+</script>
+</html>

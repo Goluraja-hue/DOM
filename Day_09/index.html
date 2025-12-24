@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor</title>
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+        }
+        main{
+            height: 500%;
+            width: 100%;
+            background-color: #0b0a0a;
+            cursor: none;
+        }
+        #cursor{
+            width: 40px;
+            position: fixed;
+            transform: translate(-50%,-50%);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <img id="cursor" src="cursor.png" alt="">
+    </main>
+</body>
+<script>
+    let main = document.querySelector("main");
+
+    let cursor = document.querySelector("#cursor");
+    main.addEventListener("mousemove",function(dets){
+        cursor.style.left = dets.x + "px"
+        cursor.style.top = dets.y + "px"
+    })
+</script>
+</html>

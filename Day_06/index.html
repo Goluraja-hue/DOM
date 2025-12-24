@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloader</title>
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: monospace;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+                background-color: #000;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        .card{
+            width: 500px;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .card p {
+            font-size: 1.5rem;
+            text-align: center;
+            margin: 10px;
+        }
+        .card p span{
+            color: blue;
+        }
+        .outer{
+            height: 20px;
+            width: 100%;
+            background-color: #979696;
+            border-radius: 50px;
+        }
+
+        .inner{
+            height: 100%;
+            width: 0%;
+            background-color: #008000;
+            border-radius: 50px;
+        }
+        .bottom{
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            margin-top: 10px;
+        }
+       .bottom h2{
+            font-size: 2rem;
+        }
+        button {
+        padding: 10px 20px;
+        font-size: 1.7rem;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        font-weight: 700;
+        background-color: #983c3c;
+      }
+      button:active {
+        scale: 0.9;
+        background-color: #15aaa8;
+      }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <p>Click on the button Below to download <span>Song.mp3</span> File</p>
+        <div class="outer">
+            <div class="inner"></div>
+        </div>
+        <div class="bottom">
+            <h2>0%</h2>
+            <button>Download</button>
+        </div>
+        <h3></h3>
+    </div>
+</body>
+<script>
+    let a = 0;
+    let h2 = document.querySelector("h2");
+    let btn = document.querySelector("button");
+    let h3 = document.querySelector("h3");
+    let inner = document.querySelector(".inner");
+    
+    btn.addEventListener("click",function(){
+        let time = 50 + Math.floor(Math.random() * 50);
+        
+      let int = setInterval(() => {
+        a++;
+        h2.textContent = a + "%";
+        inner.style.width = a + "%";
+       }, time);
+       setTimeout(() => {
+         clearInterval(int);
+         btn.textContent = "Downloaded";
+         btn.style.color = "black";
+         btn.style.backgroundColor = "green";
+         btn.disabled = "yes";
+         h3.textContent = `Tasks downloaded in ${time} second`;
+       }, time * 100);
+    })
+</script>
+</html>

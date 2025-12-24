@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Glowing</title>
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+        } 
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+       
+        @property --rotate{
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes anime {
+            from{
+                --rotate : 0deg;
+            }
+            to{
+                --rotate : 360deg;
+            }
+        }
+        .box{
+            max-width: 300px;
+            padding-bottom: 10px;
+            color: whitesmoke;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 0 0px #fa08fafd;
+            border-radius: 20px;
+            background: linear-gradient(#000) padding-box,
+            conic-gradient(from var(--rotate), black,black,#d30ad6fd,black,#000) border-box;
+            border: 0px solid rgba(255,255,255,0);
+            animation: anime 3s infinite;
+            animation-play-state: paused;
+            transition: all .8s ease-in;
+            text-shadow: 0 0 0px #fa08fafd;
+            color: #fff;
+        }
+        .box:hover{
+            animation-play-state: running;
+            border-width: 5px;
+            box-shadow: 0 0 60px #fa08fafd;
+            color: #fa08fafd;
+            text-shadow: 0 0 10px #fa08fafd;
+
+        }
+
+        .box img{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+     <div class="box">
+            <img src="a.png" alt="image">
+            <h1>Golu Kumar</h1>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Minus, impedit.</p>
+     </div>
+</body>
+</html>

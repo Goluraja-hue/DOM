@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Comment</title>
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+        }
+
+        main{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh ;
+        }
+
+        button {
+        padding: 10px 20px;
+        font-size: 1.3rem;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        font-weight: 700;
+        background-color: #8b6565;
+      }
+      button:active {
+        scale: 0.9;
+        background-color: #15aaa8;
+      }
+    </style>
+</head>
+<body>
+    <main>
+        <button>Create Element!!</button>
+    </main>
+</body>
+<script>
+    const arr = [
+    "This is amazing work!",
+    "Bhai maza aa gaya!",
+    "Great job, keep it up.",
+    "Ek number!",
+    "Wow, this looks fantastic.",
+    "Kya baat hai boss!",
+    "Very helpful, thanks for sharing.",
+    "Sahi khel gaye bhai.",
+    "Absolutely stunning.",
+    "Mauj kardi bete.",
+    "Love this content!",
+    "Ye bug hai ya feature?",
+    "It works on my machine.",
+    "Bahut hard bhai, bahut hard.",
+    "Looking good!",
+    "Iska logic samajh nahi aaya par accha laga.",
+    "Superb quality.",
+    "System hang kar diya!",
+    "Interesting perspective.",
+    "Arre bawa, gazab!",
+    "First comment!",
+    "Waiting for part 2.",
+    "Op bhai OP!",
+    "Totally agree with this.",
+    "Ye badhiya tha guru.",
+    "Mind blowing stuff.",
+    "Kaise kiya ye?",
+    "Respect ++",
+    "Keep grinding brother.",
+    "Jahapana tussi great ho.",
+    "Underrated post.",
+    "Big fan sir!",
+    "Code phat gaya bro.",
+    "Nice click.",
+    "Vibe hai boss.",
+    "Outstanding move.",
+    "Link send karna pls.",
+    "Saved for later.",
+    "Full support bhai.",
+    "Crazy stuff!",
+    "Samajh se pare hai.",
+    "Legendary.",
+    "Dope 🔥",
+    "Khatarnak visuals.",
+    "Just commenting for reach.",
+    "Waah bete waah.",
+    "So aesthetic.",
+    "Next level thinking.",
+    "Ye toh viral jayega.",
+    "Thanks for the info!"
+];
+
+    let btn = document.querySelector("button");
+
+    
+    let main = document.querySelector("main");
+    btn.addEventListener("click",()=>{
+        
+        let x = Math.floor(Math.random() * 100);
+        let y = Math.floor(Math.random() * 100);
+        let rot = Math.floor(Math.random() * 360);
+        
+        let h1 = document.createElement("h1");
+        
+        h1.style.position = "absolute"
+        let a = Math.floor( Math.random() * arr.length );
+        h1.style.fontSize = "1.5rem"
+        h1.textContent = arr[a];
+        h1.style.top = x + "%";
+        h1.style.left = y + "%";
+        h1.style.rotate = rot + "deg";
+        main.appendChild (h1);
+    })
+</script>
+</html>

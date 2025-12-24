@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Navbar effect</title>
+    <!-- <style>
+        
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+                background-color: #000;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            anchor-name: --golu;
+        }
+        .box{
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;            
+        }
+        .box:hover{
+        anchor-name: --golu;
+
+        }
+        .red{
+            background-color: red;
+        }
+        .green{
+            background-color: green;
+        }
+        .blue{
+            background-color: blue;
+        }
+
+        .anchor{
+            background-color: #fff;
+            border-radius: 10px;
+            top: anchor(top);
+            left: anchor(left);
+            bottom: anchor(bottom);
+            right: anchor(right);
+            pointer-events: none;
+            position: absolute;
+            position-anchor: --golu;
+            mix-blend-mode: difference;
+            transition: all .5s ease-in;
+        }
+    </style> -->
+    <!-- uper me target ka effect hai -->
+     <!-- niche has ka selecter hai -->
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+        }
+
+         body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .balls{
+            border: 3px solid black;
+            display: flex;
+            gap: 20px;
+        }
+        .ball{
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;  
+            transition: all .7s ease-in;          
+        }
+        
+        .balls:has(.blue){
+            background-color: pink;
+        }
+        .red{
+            background-color: red;
+        }
+        .green{
+            background-color: green;
+        }
+        .blue{
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <!-- <div class="box red">Hello</div>
+    <div class="box green">Golu</div>
+    <div class="box blue">Kumar</div>
+    <div class="anchor"></div> -->
+<!-- uper me anchor selector hai  -->
+ <!-- niche me has selector hai -->
+
+<div class="balls">
+    <div class="ball green"></div>
+    <div class="ball green"></div>
+    <div class="ball red"></div>
+</div>
+<div class="balls">
+    <div class="ball blue"></div>
+    <div class="ball red"></div>
+    <div class="ball red"></div>
+</div>
+<div class="balls">
+    <div class="ball green"></div>
+    <div class="ball blue"></div>
+    <div class="ball green"></div>
+</div>
+
+</body>
+</html>

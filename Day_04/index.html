@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Box</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+      }
+
+      main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        height: 100vh;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 1.3rem;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        font-weight: 700;
+        background-color: #8b6565;
+      }
+      button:active {
+        scale: 0.9;
+        background-color: #15aaa8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <button>Create Element!!</button>
+    </main>
+  </body>
+  <script>
+    let main = document.querySelector("main");
+    let btn = document.querySelector("button");
+
+    btn.addEventListener("click",function(){
+        let x = Math.floor(Math.random() * 100);
+        let y = Math.floor(Math.random() * 90);
+        let c = Math.floor(Math.random() * 256);
+        let c1 = Math.floor(Math.random() * 256);
+        let c2 = Math.floor(Math.random() * 256);
+        let div = document.createElement("div");
+
+
+        div.style.height = "50px";
+        div.style.width = "50px";
+        div.style.position = "absolute";
+        div.style.top = x + "%";
+        div.style.left = y + "%";
+        div.style.backgroundColor = `rgb(${c},${c1},${c2})`;
+        main.prepend(div);
+    })
+  </script>
+</html>
